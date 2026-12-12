@@ -26,13 +26,18 @@
     <section id="words" class="section active">
       <div class="controls">
         <button id="shuffleWords" class="btn secondary">Перемешать</button>
-        <button id="flipAll" class="btn secondary">Перевернуть все</button>
+        <button id="flipAll" class="btn secondary">Перевернуть</button>
         <span class="counter" id="wordCounter">0 / 0</span>
       </div>
 
       <div class="mode-switch">
         <button class="mode-btn active" data-mode="cards">Карточки</button>
         <button class="mode-btn" data-mode="list">Список</button>
+      </div>
+
+      <div class="direction-switch">
+        <button class="dir-btn active" data-dir="en-ru">EN → RU</button>
+        <button class="dir-btn" data-dir="ru-en">RU → EN</button>
       </div>
 
       <div id="cardsView" class="cards-container">
