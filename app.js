@@ -158,6 +158,7 @@ let currentWords = [...words];
 let currentIndex = 0;
 let isFlipped = false;
 let listMode = false;
+let cardDir = 'en-ru'; // 'en-ru' or 'ru-en'
 
 // Quiz state
 let quizType = null;
@@ -184,16 +185,38 @@ function renderCard() {
     return;
   }
   const w = currentWords[currentIndex];
+
+  let frontContent, backContent;
+
+  if (cardDir === 'en-ru') {
+    // English on front, Russian on back
+    frontContent = `
+      <div class="word">${w.en}</div>
+      <div class="pron">[${w.pron}]</div>
+    `;
+    backContent = `
+      <div class="translation">${w.ru}</div>
+      <div class="pron-back">${w.en} — [${w.pron}]</div>
+    `;
+  } else {
+    // Russian on front, English on back
+    frontContent = `
+      <div class="word ru-front">${w.ru}</div>
+    `;
+    backContent = `
+      <div class="translation en-back">${w.en}</div>
+      <div class="pron">[${w.pron}]</div>
+    `;
+  }
+
   container.innerHTML = `
     <div class="flashcard ${isFlipped ? 'flipped' : ''}" id="flashcard">
       <div class="flashcard-face flashcard-front">
-        <div class="word">${w.en}</div>
-        <div class="pron">[${w.pron}]</div>
+        ${frontContent}
         <div class="hint">нажми, чтобы перевернуть</div>
       </div>
       <div class="flashcard-face flashcard-back">
-        <div class="translation">${w.ru}</div>
-        <div class="pron-back">${w.en} — [${w.pron}]</div>
+        ${backContent}
         <div class="hint">нажми, чтобы перевернуть</div>
       </div>
     </div>
@@ -262,8 +285,20 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     document.getElementById('cardsView').classList.toggle('hidden', listMode);
     document.getElementById('listView').classList.toggle('hidden', !listMode);
     document.querySelector('.card-nav').classList.toggle('hidden', listMode);
+    document.querySelector('.direction-switch').classList.toggle('hidden', listMode);
     if (listMode) renderList();
     else renderCard();
+  });
+});
+
+// Direction switch
+document.querySelectorAll('.dir-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cardDir = btn.dataset.dir;
+    isFlipped = false;
+    renderCard();
   });
 });
 
