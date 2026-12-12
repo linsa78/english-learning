@@ -115,7 +115,7 @@ header h1 {
 .mode-switch {
   display: flex;
   gap: 6px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .mode-btn {
@@ -133,6 +133,34 @@ header h1 {
   background: var(--surface2);
   color: var(--text);
   border-color: var(--primary);
+}
+
+.direction-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.dir-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.dir-btn:hover {
+  color: var(--text);
+}
+
+.dir-btn.active {
+  background: var(--accent);
+  color: #0f0f13;
+  border-color: var(--accent);
 }
 
 /* BUTTONS */
@@ -223,6 +251,11 @@ header h1 {
   text-align: center;
 }
 
+.flashcard .word.ru-front {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
 .flashcard .pron {
   font-size: 1.15rem;
   color: var(--text-muted);
@@ -234,6 +267,12 @@ header h1 {
   font-size: 1.4rem;
   color: var(--accent);
   text-align: center;
+}
+
+.flashcard .translation.en-back {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .flashcard .pron-back {
@@ -542,6 +581,10 @@ header h1 {
 
   .flashcard .word {
     font-size: 1.6rem;
+  }
+
+  .flashcard .word.ru-front {
+    font-size: 1.25rem;
   }
 
   .info-row {
