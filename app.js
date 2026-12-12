@@ -158,9 +158,8 @@ let currentWords = [...words];
 let currentIndex = 0;
 let isFlipped = false;
 let listMode = false;
-let cardDir = 'en-ru'; // 'en-ru' or 'ru-en'
+let cardDir = 'en-ru';
 
-// Quiz state
 let quizType = null;
 let quizQueue = [];
 let quizIndex = 0;
@@ -189,7 +188,6 @@ function renderCard() {
   let frontContent, backContent;
 
   if (cardDir === 'en-ru') {
-    // English on front, Russian on back
     frontContent = `
       <div class="word">${w.en}</div>
       <div class="pron">[${w.pron}]</div>
@@ -199,7 +197,6 @@ function renderCard() {
       <div class="pron-back">${w.en} — [${w.pron}]</div>
     `;
   } else {
-    // Russian on front, English on back
     frontContent = `
       <div class="word ru-front">${w.ru}</div>
     `;
@@ -221,10 +218,14 @@ function renderCard() {
       </div>
     </div>
   `;
-  document.getElementById('flashcard').addEventListener('click', () => {
-    isFlipped = !isFlipped;
-    document.getElementById('flashcard').classList.toggle('flipped');
-  });
+
+  const card = document.getElementById('flashcard');
+  if (card) {
+    card.addEventListener('click', () => {
+      isFlipped = !isFlipped;
+      card.classList.toggle('flipped');
+    });
+  }
   updateCounter();
 }
 
@@ -245,6 +246,15 @@ function updateCounter() {
   document.getElementById('wordCounter').textContent = `${currentIndex + 1} / ${currentWords.length}`;
   document.getElementById('prevCard').disabled = currentIndex === 0;
   document.getElementById('nextCard').disabled = currentIndex === currentWords.length - 1;
+}
+
+function setDirection(dir) {
+  cardDir = dir;
+  isFlipped = false;
+  document.querySelectorAll('.dir-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.dir === dir);
+  });
+  renderCard();
 }
 
 document.getElementById('prevCard').addEventListener('click', () => {
@@ -285,24 +295,24 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     document.getElementById('cardsView').classList.toggle('hidden', listMode);
     document.getElementById('listView').classList.toggle('hidden', !listMode);
     document.querySelector('.card-nav').classList.toggle('hidden', listMode);
-    document.querySelector('.direction-switch').classList.toggle('hidden', listMode);
+    const dirSwitch = document.getElementById('directionSwitch');
+    if (dirSwitch) dirSwitch.classList.toggle('hidden', listMode);
     if (listMode) renderList();
     else renderCard();
   });
 });
 
-// Direction switch
+// Direction buttons — by id for reliability
+const dirEnRu = document.getElementById('dirEnRu');
+const dirRuEn = document.getElementById('dirRuEn');
+if (dirEnRu) dirEnRu.addEventListener('click', () => setDirection('en-ru'));
+if (dirRuEn) dirRuEn.addEventListener('click', () => setDirection('ru-en'));
+
+// Also bind any .dir-btn as backup
 document.querySelectorAll('.dir-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    cardDir = btn.dataset.dir;
-    isFlipped = false;
-    renderCard();
-  });
+  btn.addEventListener('click', () => setDirection(btn.dataset.dir));
 });
 
-// Keyboard navigation
 document.addEventListener('keydown', (e) => {
   if (!document.getElementById('words').classList.contains('active') || listMode) return;
   if (e.key === 'ArrowLeft') document.getElementById('prevCard').click();
@@ -416,26 +426,26 @@ function showQuestion() {
   const q = quizQueue[quizIndex];
   document.getElementById('quizQuestion').textContent = q.question;
   const opts = document.getElementById('quizOptions');
-  opts.innerHTML = q.options.map(opt =>
-    `<button class="option-btn" data-answer="${opt.replace(/"/g, '"')}">${opt}</button>`
+  opts.innerHTML = q.options.map((opt, i) =>
+    `<button class="option-btn" data-idx="${i}">${opt}</button>`
   ).join('');
 
-  const progress = ((quizIndex) / quizQueue.length) * 100;
+  const progress = (quizIndex / quizQueue.length) * 100;
   document.getElementById('progressFill').style.width = progress + '%';
   document.getElementById('quizScore').textContent = `${quizCorrect} / ${quizIndex}`;
-
   document.getElementById('nextQuestion').classList.add('hidden');
 
   opts.querySelectorAll('.option-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (quizAnswered) return;
       quizAnswered = true;
-      const isCorrect = btn.dataset.answer === q.answer;
+      const chosen = q.options[Number(btn.dataset.idx)];
+      const isCorrect = chosen === q.answer;
       if (isCorrect) quizCorrect++;
 
-      opts.querySelectorAll('.option-btn').forEach(b => {
+      opts.querySelectorAll('.option-btn').forEach((b, i) => {
         b.disabled = true;
-        if (b.dataset.answer === q.answer) b.classList.add('correct');
+        if (q.options[i] === q.answer) b.classList.add('correct');
         else if (b === btn && !isCorrect) b.classList.add('wrong');
       });
 
