@@ -1,45 +1,45 @@
 // ===== DATA =====
 const words = [
-  { en: "chase", ru: "гнаться, преследовать" },
-  { en: "hunt", ru: "охотиться" },
-  { en: "eat", ru: "есть" },
-  { en: "surplus", ru: "излишек" },
-  { en: "goods", ru: "товары" },
-  { en: "shortage", ru: "нехватка, дефицит" },
-  { en: "customs", ru: "обычаи" },
-  { en: "tribes", ru: "племена" },
-  { en: "pygmies", ru: "пигмеи" },
-  { en: "parties", ru: "группы, отряды" },
-  { en: "patterns", ru: "узоры, закономерности" },
-  { en: "crops", ru: "урожай, культуры" },
-  { en: "animals", ru: "животные" },
-  { en: "foods", ru: "продукты питания" },
-  { en: "disadvantages", ru: "недостатки" },
-  { en: "benefits", ru: "преимущества" },
-  { en: "drawbacks", ru: "недостатки" },
-  { en: "floods", ru: "наводнения" },
-  { en: "droughts", ru: "засухи" },
-  { en: "hurricanes", ru: "ураганы" },
-  { en: "agricultural", ru: "сельскохозяйственный" },
-  { en: "heavy", ru: "тяжёлый" },
-  { en: "technology", ru: "технология" },
-  { en: "physical", ru: "физический" },
-  { en: "mental", ru: "умственный" },
-  { en: "fun", ru: "веселье" },
-  { en: "advertise", ru: "рекламировать" },
-  { en: "afford", ru: "позволить себе" },
-  { en: "competition", ru: "конкуренция, соревнование" },
-  { en: "controlled", ru: "контролируемый" },
-  { en: "costs", ru: "затраты, расходы" },
-  { en: "incentive", ru: "стимул" },
-  { en: "limit", ru: "ограничивать; предел" },
-  { en: "prepared", ru: "подготовленный" },
-  { en: "profit", ru: "прибыль" },
-  { en: "raise", ru: "повышать, поднимать" },
-  { en: "reduce", ru: "сокращать, уменьшать" },
-  { en: "role", ru: "роль" },
-  { en: "street market", ru: "уличный рынок" },
-  { en: "theoretical", ru: "теоретический" }
+  { en: "chase", pron: "чейс", ru: "гнаться, преследовать" },
+  { en: "hunt", pron: "хант", ru: "охотиться" },
+  { en: "eat", pron: "ит", ru: "есть" },
+  { en: "surplus", pron: "сёрплас", ru: "излишек" },
+  { en: "goods", pron: "гудз", ru: "товары" },
+  { en: "shortage", pron: "шортидж", ru: "нехватка, дефицит" },
+  { en: "customs", pron: "кастомз", ru: "обычаи" },
+  { en: "tribes", pron: "трайбз", ru: "племена" },
+  { en: "pygmies", pron: "пигмиз", ru: "пигмеи" },
+  { en: "parties", pron: "партиз", ru: "группы, отряды" },
+  { en: "patterns", pron: "пэттернз", ru: "узоры, закономерности" },
+  { en: "crops", pron: "кропс", ru: "урожай, культуры" },
+  { en: "animals", pron: "энималз", ru: "животные" },
+  { en: "foods", pron: "фудз", ru: "продукты питания" },
+  { en: "disadvantages", pron: "дисадвантиджиз", ru: "недостатки" },
+  { en: "benefits", pron: "бенефитс", ru: "преимущества" },
+  { en: "drawbacks", pron: "дроубэкс", ru: "недостатки" },
+  { en: "floods", pron: "фладз", ru: "наводнения" },
+  { en: "droughts", pron: "драутс", ru: "засухи" },
+  { en: "hurricanes", pron: "харикейнз", ru: "ураганы" },
+  { en: "agricultural", pron: "агрикалчурал", ru: "сельскохозяйственный" },
+  { en: "heavy", pron: "хэви", ru: "тяжёлый" },
+  { en: "technology", pron: "текнолоджи", ru: "технология" },
+  { en: "physical", pron: "физикал", ru: "физический" },
+  { en: "mental", pron: "ментал", ru: "умственный" },
+  { en: "fun", pron: "фан", ru: "веселье" },
+  { en: "advertise", pron: "эдвертайз", ru: "рекламировать" },
+  { en: "afford", pron: "эфорд", ru: "позволить себе" },
+  { en: "competition", pron: "компетишн", ru: "конкуренция, соревнование" },
+  { en: "controlled", pron: "контролд", ru: "контролируемый" },
+  { en: "costs", pron: "костс", ru: "затраты, расходы" },
+  { en: "incentive", pron: "инсентив", ru: "стимул" },
+  { en: "limit", pron: "лимит", ru: "ограничивать; предел" },
+  { en: "prepared", pron: "припэард", ru: "подготовленный" },
+  { en: "profit", pron: "профит", ru: "прибыль" },
+  { en: "raise", pron: "рейз", ru: "повышать, поднимать" },
+  { en: "reduce", pron: "ридьюс", ru: "сокращать, уменьшать" },
+  { en: "role", pron: "роул", ru: "роль" },
+  { en: "street market", pron: "стрит маркет", ru: "уличный рынок" },
+  { en: "theoretical", pron: "сиоретикал", ru: "теоретический" }
 ];
 
 const tenses = [
@@ -188,10 +188,12 @@ function renderCard() {
     <div class="flashcard ${isFlipped ? 'flipped' : ''}" id="flashcard">
       <div class="flashcard-face flashcard-front">
         <div class="word">${w.en}</div>
+        <div class="pron">[${w.pron}]</div>
         <div class="hint">нажми, чтобы перевернуть</div>
       </div>
       <div class="flashcard-face flashcard-back">
         <div class="translation">${w.ru}</div>
+        <div class="pron-back">${w.en} — [${w.pron}]</div>
         <div class="hint">нажми, чтобы перевернуть</div>
       </div>
     </div>
@@ -207,7 +209,10 @@ function renderList() {
   const container = document.getElementById('listView');
   container.innerHTML = currentWords.map(w => `
     <div class="list-item">
-      <span class="en">${w.en}</span>
+      <div class="list-left">
+        <span class="en">${w.en}</span>
+        <span class="pron-list">[${w.pron}]</span>
+      </div>
       <span class="ru">${w.ru}</span>
     </div>
   `).join('');
@@ -325,7 +330,6 @@ function startQuiz(type) {
   quizAnswered = false;
 
   if (type === 'tenses') {
-    // Generate tense questions: show markers or use, ask for name
     const allTenses = tenses.flatMap(g => g.items);
     quizQueue = allTenses
       .sort(() => Math.random() - 0.5)
@@ -378,7 +382,7 @@ function showQuestion() {
   document.getElementById('quizQuestion').textContent = q.question;
   const opts = document.getElementById('quizOptions');
   opts.innerHTML = q.options.map(opt =>
-    `<button class="option-btn" data-answer="${opt.replace(/"/g, '&quot;')}">${opt}</button>`
+    `<button class="option-btn" data-answer="${opt.replace(/"/g, '"')}">${opt}</button>`
   ).join('');
 
   const progress = ((quizIndex) / quizQueue.length) * 100;
