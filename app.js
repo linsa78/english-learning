@@ -47,124 +47,132 @@ const tenses = [
     group: "Simple",
     icon: "⚡",
     items: [
-      {
-        name: "Present Simple",
-        ru: "Настоящее простое",
-        use: "Регулярные действия, факты",
-        form: "V1 (he/she/it + -s); don't/doesn't + V1; Do/Does…?",
-        markers: "always, usually, often, every day, never"
-      },
-      {
-        name: "Past Simple",
-        ru: "Прошедшее простое",
-        use: "Завершённое действие в прошлом",
-        form: "V2 / -ed; didn't + V1; Did…?",
-        markers: "yesterday, ago, last week, in 2010"
-      },
-      {
-        name: "Future Simple",
-        ru: "Будущее простое",
-        use: "Спонтанные решения, предсказания",
-        form: "will + V1; won't + V1; Will…?",
-        markers: "tomorrow, soon, next week, I think"
-      }
+      { name: "Present Simple", ru: "Настоящее простое", use: "Регулярные действия, факты", form: "V1 (he/she/it + -s); don't/doesn't + V1; Do/Does…?", markers: "always, usually, often, every day, never" },
+      { name: "Past Simple", ru: "Прошедшее простое", use: "Завершённое действие в прошлом", form: "V2 / -ed; didn't + V1; Did…?", markers: "yesterday, ago, last week, in 2010" },
+      { name: "Future Simple", ru: "Будущее простое", use: "Спонтанные решения, предсказания", form: "will + V1; won't + V1; Will…?", markers: "tomorrow, soon, next week, I think" }
     ]
   },
   {
     group: "Continuous",
     icon: "🔄",
     items: [
-      {
-        name: "Present Continuous",
-        ru: "Настоящее длительное",
-        use: "Действие прямо сейчас, ближайшие планы",
-        form: "am/is/are + V-ing",
-        markers: "now, at the moment, currently, today"
-      },
-      {
-        name: "Past Continuous",
-        ru: "Прошедшее длительное",
-        use: "Процесс в конкретный момент в прошлом",
-        form: "was/were + V-ing",
-        markers: "at 5 pm yesterday, while, when"
-      },
-      {
-        name: "Future Continuous",
-        ru: "Будущее длительное",
-        use: "Процесс в конкретный момент в будущем",
-        form: "will be + V-ing",
-        markers: "at this time tomorrow, at 5 pm tomorrow"
-      }
+      { name: "Present Continuous", ru: "Настоящее длительное", use: "Действие прямо сейчас, ближайшие планы", form: "am/is/are + V-ing", markers: "now, at the moment, currently, today" },
+      { name: "Past Continuous", ru: "Прошедшее длительное", use: "Процесс в конкретный момент в прошлом", form: "was/were + V-ing", markers: "at 5 pm yesterday, while, when" },
+      { name: "Future Continuous", ru: "Будущее длительное", use: "Процесс в конкретный момент в будущем", form: "will be + V-ing", markers: "at this time tomorrow, at 5 pm tomorrow" }
     ]
   },
   {
     group: "Perfect",
     icon: "✅",
     items: [
-      {
-        name: "Present Perfect",
-        ru: "Настоящее совершённое",
-        use: "Результат, опыт, связь с настоящим",
-        form: "have/has + V3",
-        markers: "already, yet, just, ever, never, since, for, recently"
-      },
-      {
-        name: "Past Perfect",
-        ru: "Прошедшее совершённое",
-        use: "Действие, которое было раньше другого в прошлом",
-        form: "had + V3",
-        markers: "before, after, by the time, already"
-      },
-      {
-        name: "Future Perfect",
-        ru: "Будущее совершённое",
-        use: "Действие завершится к моменту в будущем",
-        form: "will have + V3",
-        markers: "by tomorrow, by 2030, by the time"
-      }
+      { name: "Present Perfect", ru: "Настоящее совершённое", use: "Результат, опыт, связь с настоящим", form: "have/has + V3", markers: "already, yet, just, ever, never, since, for, recently" },
+      { name: "Past Perfect", ru: "Прошедшее совершённое", use: "Действие, которое было раньше другого в прошлом", form: "had + V3", markers: "before, after, by the time, already" },
+      { name: "Future Perfect", ru: "Будущее совершённое", use: "Действие завершится к моменту в будущем", form: "will have + V3", markers: "by tomorrow, by 2030, by the time" }
     ]
   },
   {
     group: "Perfect Continuous",
     icon: "⏳",
     items: [
-      {
-        name: "Present Perfect Continuous",
-        ru: "Настоящее совершённое длительное",
-        use: "Действие длится до сих пор (подчёркивается длительность)",
-        form: "have/has been + V-ing",
-        markers: "for, since, all day, how long, lately"
-      },
-      {
-        name: "Past Perfect Continuous",
-        ru: "Прошедшее совершённое длительное",
-        use: "Длилось до определённого момента в прошлом",
-        form: "had been + V-ing",
-        markers: "for, since, before"
-      },
-      {
-        name: "Future Perfect Continuous",
-        ru: "Будущее совершённое длительное",
-        use: "Будет длиться уже какое-то время к моменту в будущем",
-        form: "will have been + V-ing",
-        markers: "by… for, by the time"
-      }
+      { name: "Present Perfect Continuous", ru: "Настоящее совершённое длительное", use: "Действие длится до сих пор (подчёркивается длительность)", form: "have/has been + V-ing", markers: "for, since, all day, how long, lately" },
+      { name: "Past Perfect Continuous", ru: "Прошедшее совершённое длительное", use: "Длилось до определённого момента в прошлом", form: "had been + V-ing", markers: "for, since, before" },
+      { name: "Future Perfect Continuous", ru: "Будущее совершённое длительное", use: "Будет длиться уже какое-то время к моменту в будущем", form: "will have been + V-ing", markers: "by… for, by the time" }
     ]
   }
 ];
 
+// ===== PROGRESS (localStorage) =====
+const STORAGE_KEY = 'english-learning-learned';
+
+function loadLearned() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveLearned() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+}
+
+let learnedSet = loadLearned();
+
+function isLearned(en) {
+  return learnedSet.has(en);
+}
+
+function toggleLearned(en) {
+  if (learnedSet.has(en)) learnedSet.delete(en);
+  else learnedSet.add(en);
+  saveLearned();
+  updateProgressUI();
+}
+
 // ===== STATE =====
-let currentWords = [...words];
+let filter = 'all'; // all | todo | learned
+let currentWords = [];
 let currentIndex = 0;
 let isFlipped = false;
 let listMode = false;
 let cardDir = 'en-ru';
 
-let quizType = null;
 let quizQueue = [];
 let quizIndex = 0;
 let quizCorrect = 0;
 let quizAnswered = false;
+
+function getFilteredWords() {
+  if (filter === 'learned') return words.filter(w => isLearned(w.en));
+  if (filter === 'todo') return words.filter(w => !isLearned(w.en));
+  return [...words];
+}
+
+function rebuildWordList(keepWord) {
+  const prev = currentWords[currentIndex];
+  currentWords = getFilteredWords();
+  if (keepWord && prev) {
+    const idx = currentWords.findIndex(w => w.en === prev.en);
+    currentIndex = idx >= 0 ? idx : 0;
+  } else {
+    currentIndex = 0;
+  }
+  if (currentIndex >= currentWords.length) currentIndex = Math.max(0, currentWords.length - 1);
+  isFlipped = false;
+}
+
+function updateProgressUI() {
+  const learned = learnedSet.size;
+  const total = words.length;
+  const todo = total - learned;
+  document.getElementById('progressInfo').innerHTML =
+    `Выучено: <strong>${learned}</strong> из ${total}`;
+  document.getElementById('countAll').textContent = total;
+  document.getElementById('countTodo').textContent = todo;
+  document.getElementById('countLearned').textContent = learned;
+  updateMarkButton();
+}
+
+function updateMarkButton() {
+  const btn = document.getElementById('markLearned');
+  if (!btn) return;
+  if (currentWords.length === 0) {
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
+  const w = currentWords[currentIndex];
+  if (isLearned(w.en)) {
+    btn.classList.add('learned');
+    btn.textContent = '✓ Выучено';
+  } else {
+    btn.classList.remove('learned');
+    btn.textContent = '✓ Выучила';
+  }
+}
 
 // ===== TABS =====
 document.querySelectorAll('.tab').forEach(tab => {
@@ -176,15 +184,36 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
+// ===== FILTER =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filter = btn.dataset.filter;
+    rebuildWordList(false);
+    if (listMode) renderList();
+    else renderCard();
+  });
+});
+
 // ===== WORDS =====
 function renderCard() {
   const container = document.getElementById('cardsView');
   if (currentWords.length === 0) {
-    container.innerHTML = '<p style="color:var(--text-muted)">Нет слов</p>';
+    const msg = filter === 'learned'
+      ? 'Пока нет выученных слов. Отмечай слова кнопкой «Выучила».'
+      : filter === 'todo'
+        ? 'Все слова выучены! 🎉'
+        : 'Нет слов';
+    container.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:40px 20px">${msg}</p>`;
+    document.getElementById('wordCounter').textContent = '0 / 0';
+    document.getElementById('prevCard').disabled = true;
+    document.getElementById('nextCard').disabled = true;
+    updateMarkButton();
     return;
   }
-  const w = currentWords[currentIndex];
 
+  const w = currentWords[currentIndex];
   let frontContent, backContent;
 
   if (cardDir === 'en-ru') {
@@ -197,9 +226,7 @@ function renderCard() {
       <div class="pron-back">${w.en} — [${w.pron}]</div>
     `;
   } else {
-    frontContent = `
-      <div class="word ru-front">${w.ru}</div>
-    `;
+    frontContent = `<div class="word ru-front">${w.ru}</div>`;
     backContent = `
       <div class="translation en-back">${w.en}</div>
       <div class="pron">[${w.pron}]</div>
@@ -227,25 +254,54 @@ function renderCard() {
     });
   }
   updateCounter();
+  updateMarkButton();
 }
 
 function renderList() {
   const container = document.getElementById('listView');
-  container.innerHTML = currentWords.map(w => `
-    <div class="list-item">
-      <div class="list-left">
-        <span class="en">${w.en}</span>
-        <span class="pron-list">[${w.pron}]</span>
+  if (currentWords.length === 0) {
+    const msg = filter === 'learned'
+      ? 'Пока нет выученных слов.'
+      : filter === 'todo'
+        ? 'Все слова выучены! 🎉'
+        : 'Нет слов';
+    container.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:20px">${msg}</p>`;
+    return;
+  }
+
+  container.innerHTML = currentWords.map(w => {
+    const learned = isLearned(w.en);
+    return `
+      <div class="list-item ${learned ? 'learned-item' : ''}" data-en="${w.en}">
+        <div class="list-left">
+          <span class="en">${w.en}</span>
+          <span class="pron-list">[${w.pron}]</span>
+        </div>
+        <span class="ru">${w.ru}</span>
+        <button type="button" class="learn-toggle ${learned ? 'learned' : ''}" data-en="${w.en}">
+          ${learned ? '✓ Выучено' : 'Выучила'}
+        </button>
       </div>
-      <span class="ru">${w.ru}</span>
-    </div>
-  `).join('');
+    `;
+  }).join('');
+
+  container.querySelectorAll('.learn-toggle').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLearned(btn.dataset.en);
+      // if filtering, list may change
+      rebuildWordList(true);
+      renderList();
+    });
+  });
 }
 
 function updateCounter() {
-  document.getElementById('wordCounter').textContent = `${currentIndex + 1} / ${currentWords.length}`;
-  document.getElementById('prevCard').disabled = currentIndex === 0;
-  document.getElementById('nextCard').disabled = currentIndex === currentWords.length - 1;
+  document.getElementById('wordCounter').textContent =
+    currentWords.length ? `${currentIndex + 1} / ${currentWords.length}` : '0 / 0';
+  document.getElementById('prevCard').disabled = currentIndex === 0 || currentWords.length === 0;
+  document.getElementById('nextCard').disabled =
+    currentIndex >= currentWords.length - 1 || currentWords.length === 0;
 }
 
 function setDirection(dir) {
@@ -273,8 +329,29 @@ document.getElementById('nextCard').addEventListener('click', () => {
   }
 });
 
+document.getElementById('markLearned').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (!currentWords.length) return;
+  const en = currentWords[currentIndex].en;
+  toggleLearned(en);
+
+  // If in filtered view, refresh list; stay on same word if still visible
+  const stillHere = () => {
+    if (filter === 'all') return true;
+    if (filter === 'learned') return isLearned(en);
+    if (filter === 'todo') return !isLearned(en);
+    return true;
+  };
+
+  if (!stillHere()) {
+    rebuildWordList(false);
+  }
+  if (listMode) renderList();
+  else renderCard();
+});
+
 document.getElementById('shuffleWords').addEventListener('click', () => {
-  currentWords = [...words].sort(() => Math.random() - 0.5);
+  currentWords = getFilteredWords().sort(() => Math.random() - 0.5);
   currentIndex = 0;
   isFlipped = false;
   renderCard();
@@ -294,24 +371,17 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     listMode = btn.dataset.mode === 'list';
     document.getElementById('cardsView').classList.toggle('hidden', listMode);
     document.getElementById('listView').classList.toggle('hidden', !listMode);
-    document.querySelector('.card-nav').classList.toggle('hidden', listMode);
-    const dirSwitch = document.getElementById('directionSwitch');
-    if (dirSwitch) dirSwitch.classList.toggle('hidden', listMode);
+    document.getElementById('cardNav').classList.toggle('hidden', listMode);
+    document.getElementById('directionSwitch').classList.toggle('hidden', listMode);
     if (listMode) renderList();
     else renderCard();
   });
 });
 
-// Direction buttons — by id for reliability
 const dirEnRu = document.getElementById('dirEnRu');
 const dirRuEn = document.getElementById('dirRuEn');
 if (dirEnRu) dirEnRu.addEventListener('click', () => setDirection('en-ru'));
 if (dirRuEn) dirRuEn.addEventListener('click', () => setDirection('ru-en'));
-
-// Also bind any .dir-btn as backup
-document.querySelectorAll('.dir-btn').forEach(btn => {
-  btn.addEventListener('click', () => setDirection(btn.dataset.dir));
-});
 
 document.addEventListener('keydown', (e) => {
   if (!document.getElementById('words').classList.contains('active') || listMode) return;
@@ -329,7 +399,7 @@ document.addEventListener('keydown', (e) => {
 function renderTenses() {
   const container = document.querySelector('.tense-groups');
   container.innerHTML = tenses.map((group, gi) => `
-    <div class="tense-group ${gi === 0 ? 'open' : ''}" data-group="${gi}">
+    <div class="tense-group ${gi === 0 ? 'open' : ''}">
       <div class="tense-group-header">
         <span class="icon">${group.icon}</span>
         <span>${group.group}</span>
@@ -341,18 +411,9 @@ function renderTenses() {
             <h3>${t.name}</h3>
             <div class="ru-name">${t.ru}</div>
             <div class="tense-info">
-              <div class="info-row">
-                <span class="info-label">Когда</span>
-                <span class="info-value">${t.use}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">Формула</span>
-                <span class="info-value formula">${t.form}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">Маркеры</span>
-                <span class="info-value">${t.markers}</span>
-              </div>
+              <div class="info-row"><span class="info-label">Когда</span><span class="info-value">${t.use}</span></div>
+              <div class="info-row"><span class="info-label">Формула</span><span class="info-value formula">${t.form}</span></div>
+              <div class="info-row"><span class="info-label">Маркеры</span><span class="info-value">${t.markers}</span></div>
             </div>
           </div>
         `).join('')}
@@ -361,18 +422,19 @@ function renderTenses() {
   `).join('');
 
   document.querySelectorAll('.tense-group-header').forEach(header => {
-    header.addEventListener('click', () => {
-      header.parentElement.classList.toggle('open');
-    });
+    header.addEventListener('click', () => header.parentElement.classList.toggle('open'));
   });
 }
 
 // ===== QUIZ =====
 function startQuiz(type) {
-  quizType = type;
   quizCorrect = 0;
   quizIndex = 0;
   quizAnswered = false;
+
+  // Prefer words to learn for vocab quizzes
+  const pool = words.filter(w => !isLearned(w.en));
+  const source = pool.length >= 4 ? pool : words;
 
   if (type === 'tenses') {
     const allTenses = tenses.flatMap(g => g.items);
@@ -385,18 +447,18 @@ function startQuiz(type) {
         options: shuffleOptions(t.name, allTenses.map(x => x.name))
       }));
   } else if (type === 'en-ru') {
-    quizQueue = [...words]
+    quizQueue = [...source]
       .sort(() => Math.random() - 0.5)
-      .slice(0, Math.min(15, words.length))
+      .slice(0, Math.min(15, source.length))
       .map(w => ({
         question: w.en,
         answer: w.ru,
         options: shuffleOptions(w.ru, words.map(x => x.ru))
       }));
   } else {
-    quizQueue = [...words]
+    quizQueue = [...source]
       .sort(() => Math.random() - 0.5)
-      .slice(0, Math.min(15, words.length))
+      .slice(0, Math.min(15, source.length))
       .map(w => ({
         question: w.ru,
         answer: w.en,
@@ -430,8 +492,7 @@ function showQuestion() {
     `<button class="option-btn" data-idx="${i}">${opt}</button>`
   ).join('');
 
-  const progress = (quizIndex / quizQueue.length) * 100;
-  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progressFill').style.width = (quizIndex / quizQueue.length) * 100 + '%';
   document.getElementById('quizScore').textContent = `${quizCorrect} / ${quizIndex}`;
   document.getElementById('nextQuestion').classList.add('hidden');
 
@@ -478,5 +539,7 @@ document.getElementById('backToSetup').addEventListener('click', () => {
 });
 
 // ===== INIT =====
+rebuildWordList(false);
+updateProgressUI();
 renderCard();
 renderTenses();
